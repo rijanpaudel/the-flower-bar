@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #FBF7F1;
+  --ink: #2B1F1A;
+}
+
+html,
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #EBC9C3;
+  color: #2B1F1A;
+}
+
+/* Hand-crafted scrollbar for that boutique feel */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF7F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9A6A1;
+  border-radius: 999px;
+  border: 2px solid #FBF7F1;
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1400px] px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] uppercase tracking-widest2 text-ink-soft;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-8 bg-champagne;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-ink px-8 py-4 text-[13px] uppercase tracking-widest2 text-ivory transition-all duration-500 hover:bg-rose-mauve;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-[12px] uppercase tracking-widest2 text-ink transition-all duration-300 hover:border-rose-mauve hover:text-rose-mauve;
+  }
+
+  .serif-display {
+    @apply font-display leading-[0.95] tracking-tight;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:bottom-[-3px] after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(75, 45, 35, 0.06) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.4;
+  }
+}
